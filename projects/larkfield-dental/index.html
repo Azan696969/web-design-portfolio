@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larkfield Family Dental, a calmer visit to the dentist</title>
+<meta name="description" content="A concept site for Larkfield Family Dental, a fictional clinic for check-ups, hygiene, whitening and nervous patients.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="banner">
+  <div class="container">
+    <p>New patients welcome, children included</p>
+    <p>Nervous? Tell us when you <a href="#book">request a visit</a></p>
+  </div>
+</div>
+
+<header class="bar">
+  <div class="container">
+    <a class="wordmark" href="#main" aria-label="Larkfield Family Dental, home">Larkfield Family Dental</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#treatments">Treatments</a></li>
+        <li><a href="#first-visit">Your first visit</a></li>
+        <li><a href="#visit">Find us</a></li>
+      </ul>
+      <a class="btn btn--small" href="#book">Book a visit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero__grid">
+      <div>
+        <h1>A calmer visit to the dentist</h1>
+        <p class="lead">Check-ups, hygiene and whitening for the whole family, booked in a minute.</p>
+        <p class="hero__note">Pick what you need and when suits you. We call back to confirm a time.</p>
+      </div>
+      <div class="plastic tray" id="book">
+        <form data-endpoint="" novalidate aria-labelledby="book-h">
+          <h2 id="book-h">Request an appointment</h2>
+          <fieldset>
+            <legend>What is it for?</legend>
+            <div class="keys">
+              <input type="radio" name="visit" id="v1" value="check-up" checked><label for="v1">Check-up</label>
+              <input type="radio" name="visit" id="v2" value="hygienist"><label for="v2">Hygienist</label>
+              <input type="radio" name="visit" id="v3" value="whitening"><label for="v3">Whitening</label>
+              <input type="radio" name="visit" id="v4" value="pain"><label for="v4">Something hurts</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>When suits you?</legend>
+            <div class="keys">
+              <input type="radio" name="when" id="w1" value="morning" checked><label for="w1">Mornings</label>
+              <input type="radio" name="when" id="w2" value="afternoon"><label for="w2">Afternoons</label>
+              <input type="radio" name="when" id="w3" value="any"><label for="w3">Any time</label>
+            </div>
+          </fieldset>
+          <div class="pair">
+            <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+          </div>
+          <div class="form__foot">
+            <button class="btn btn--primary" type="submit">Request appointment</button>
+            <p class="help" id="book-help" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="treatments" id="treatments" aria-labelledby="treatments-h">
+    <div class="container">
+      <div class="treatments__head">
+        <div>
+          <h2 id="treatments-h">Care for every age</h2>
+          <p>Choose who the visit is for.</p>
+        </div>
+        <div class="seg" role="tablist" aria-label="Who the visit is for">
+          <button type="button" role="tab" id="t-adults" aria-controls="p-adults" aria-selected="true">Adults</button>
+          <button type="button" role="tab" id="t-children" aria-controls="p-children" aria-selected="false" tabindex="-1">Children</button>
+          <button type="button" role="tab" id="t-nervous" aria-controls="p-nervous" aria-selected="false" tabindex="-1">Nervous patients</button>
+        </div>
+      </div>
+
+      <div class="tp" role="tabpanel" id="p-adults" aria-labelledby="t-adults">
+        <h3>Adults</h3>
+        <dl class="rows">
+          <div><dt>Check-ups</dt><dd>A look, a gentle clean, a plain talk.</dd></div>
+          <div><dt>Hygienist</dt><dd>A deeper clean for healthy gums.</dd></div>
+          <div><dt>Whitening</dt><dd>A brighter shade, planned with you.</dd></div>
+        </dl>
+        <div class="plastic card" style="--t: var(--p-fri)">
+          <div class="label">
+            <p class="label__title">Bring to your visit</p>
+            <ul>
+              <li>Any medicines you take</li>
+              <li>Your questions</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="tp" role="tabpanel" id="p-children" aria-labelledby="t-children">
+        <h3>Children</h3>
+        <dl class="rows">
+          <div><dt>First visits</dt><dd>A ride in the chair, a count of teeth.</dd></div>
+          <div><dt>Check-ups</dt><dd>Short, friendly and at their pace.</dd></div>
+          <div><dt>Brushing help</dt><dd>Tips for parents, shown hands-on.</dd></div>
+        </dl>
+        <div class="plastic card" style="--t: var(--p-wed)">
+          <div class="label">
+            <p class="label__title">Before a child’s visit</p>
+            <ul>
+              <li>Bring a favourite toy</li>
+              <li>Pick a time they are rested</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="tp" role="tabpanel" id="p-nervous" aria-labelledby="t-nervous">
+        <h3>Nervous patients</h3>
+        <dl class="rows">
+          <div><dt>Longer appointments</dt><dd>Time to talk before anything starts.</dd></div>
+          <div><dt>A stop signal</dt><dd>Raise a hand and we pause, every time.</dd></div>
+          <div><dt>Quiet times</dt><dd>Ask for the calmest part of the day.</dd></div>
+        </dl>
+        <div class="plastic card" style="--t: var(--p-sat)">
+          <div class="label">
+            <p class="label__title">Tell us what helps</p>
+            <ul>
+              <li>Music in your headphones</li>
+              <li>Someone with you</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="first" id="first-visit" aria-labelledby="first-h">
+    <div class="container">
+      <div class="first__head">
+        <h2 id="first-h">How a first visit goes</h2>
+        <p>No surprises. Here is the whole thing.</p>
+      </div>
+      <ol class="bands">
+        <li class="plastic"><h3>You request a time</h3><p>Use the form above. We call back to confirm a time that suits you.</p></li>
+        <li class="plastic"><h3>We talk first</h3><p>A few minutes in a chair that is not the dental chair, about you and your teeth.</p></li>
+        <li class="plastic"><h3>The check-up itself</h3><p>Each step explained before it happens, with a pause whenever you want one.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visit-h">
+    <div class="container">
+      <div>
+        <h2 id="visit-h">Find the clinic</h2>
+        <p class="lead">Step-free entry and a quiet waiting room.</p>
+      </div>
+      <dl class="where">
+        <div><dt>Address</dt><dd><span class="fill" data-fill="address">Address to be confirmed</span></dd></div>
+        <div><dt>Opening hours</dt><dd><span class="fill" data-fill="hours">Hours to be confirmed</span></dd></div>
+        <div><dt>Something hurts?</dt><dd>Request a visit and choose “Something hurts”</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-h">
+    <div class="container">
+      <div class="plastic">
+        <h2 id="close-h">Ready for your next check-up?</h2>
+        <a class="btn" href="#book">Request an appointment</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="mast">
+  <div class="container">
+    <p class="mast__name">Larkfield Family Dental</p>
+    <div class="mast__row">
+      <p>Larkfield Family Dental is a fictional clinic. This site is a design concept.</p>
+      <ul>
+        <li><a href="#treatments">Treatments</a></li>
+        <li><a href="#first-visit">Your first visit</a></li>
+        <li><a href="#visit">Find us</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const show = (t, focus) => {
+    tabs.forEach((b) => { const on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) t.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t));
+    t.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); } });
+  });
+  if (tabs.length) show(tabs[0]);
+
+  document.querySelectorAll('form[data-endpoint]').forEach((form) => {
+    const help = form.querySelector('[aria-live]');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const bad = [...form.querySelectorAll('input[required]')].find((i) => !i.checkValidity());
+      form.querySelectorAll('input[required]').forEach((i) => i.toggleAttribute('aria-invalid', !i.checkValidity()));
+      if (bad) { bad.setAttribute('aria-describedby', help.id); help.textContent = 'Add your ' + (bad.name === 'phone' ? 'phone number' : 'name') + ' so we can call you back.'; bad.focus(); return; }
+      if (!form.dataset.endpoint) { help.textContent = 'Nothing was sent: this form is not connected yet.'; return; }
+      fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form) })
+        .then((r) => { help.textContent = r.ok ? 'Thank you. We will call to confirm a time.' : 'That did not go through. Try again in a minute.'; })
+        .catch(() => { help.textContent = 'That did not go through. Try again in a minute.'; });
+    });
+  });
+})();
+</script>
+</body>
+</html>
