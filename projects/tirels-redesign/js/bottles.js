@@ -119,7 +119,8 @@ function buildBottle(product, labelTex, mats) {
 
 // Floating mist puffs, simulated per frame.
 class Mist {
-  constructor(scene, rgb) {
+  constructor(scene, rgb, opts = {}) {
+    this.opts = opts;
     this.MAX = 900; this.cursor = 0;
     const geo = this.geo = new THREE.BufferGeometry();
     this.pos = new Float32Array(this.MAX * 3); this.alpha = new Float32Array(this.MAX); this.size = new Float32Array(this.MAX);
@@ -145,7 +146,7 @@ class Mist {
       const m = this.parts[this.cursor]; this.cursor = (this.cursor + 1) % this.MAX;
       dir.set(b.product.nozzle, 0.3 + (Math.random() - 0.5) * 0.7, (Math.random() - 0.5) * 0.7).normalize().applyQuaternion(q);
       m.p.copy(at); m.v.copy(dir).multiplyScalar((7 + Math.random() * 9) * speed);
-      m.max = m.life = 1.2 + Math.random() * 1.2; m.s = 0.5 + Math.random() * 1.2; m.delay = Math.random() * 0.18;
+      m.max = m.life = 1.2 + Math.random() * 1.2; m.s = 0.5 + Math.random() * 1.2; m.delay = Math.random() * 0.18; m.hit = false;
     }
   }
   update(dt) {
@@ -153,7 +154,11 @@ class Mist {
       const m = this.parts[i];
       if (m.life <= 0) { this.alpha[i] = 0; continue; }
       if (m.delay > 0) { m.delay -= dt; this.alpha[i] = 0; continue; }
-      m.life -= dt; m.v.multiplyScalar(Math.exp(-dt * 3.2)); m.v.y += dt * 0.25; m.p.addScaledVector(m.v, dt);
+      m.life -= dt; m.v.multiplyScalar(Math.exp(-dt * (this.opts.drag ?? 3.2))); m.v.y += dt * (this.opts.gravity != null ? -this.opts.gravity : 0.25); m.p.addScaledVector(m.v, dt);
+      const o = this.opts;
+      if (o.floorY != null && !m.hit && m.p.y <= o.floorY && Math.abs(m.p.x) < o.halfW && Math.abs(m.p.z) < o.halfD) {
+        m.hit = true; m.p.y = o.floorY + 0.02; m.v.set(m.v.x * 0.2, 0, m.v.z * 0.2); m.life = Math.min(m.life, 0.5); o.onHit?.(m.p);
+      }
       const t = 1 - m.life / m.max;
       this.pos[i * 3] = m.p.x; this.pos[i * 3 + 1] = m.p.y; this.pos[i * 3 + 2] = m.p.z;
       this.alpha[i] = Math.sin(Math.min(1, t * 6) * Math.PI / 2) * (1 - t) * 0.45;
@@ -409,4 +414,155 @@ function follicle(x, cx, b0, b1, px, leaf, leafLight, ink) {
   x.fillStyle = g; x.beginPath(); x.moveTo(lx, ly);
   x.quadraticCurveTo(lx + 0.6 * px, ly - 3.6 * px, lx + 4.2 * px, ly - 3.4 * px);
   x.quadraticCurveTo(lx + 3.4 * px, ly - 0.2 * px, lx, ly); x.fill();
+}
+
+// ---------------------------------------------------------------- "Start at the root" hero
+// A cutaway of scalp with follicles. One bottle sprays; where the mist lands,
+// dormant follicles wake and grow. An illustration of the idea, not a result.
+export async function mountGrow(container, { start = 'advanced', onCount } = {}) {
+  await document.fonts.ready.catch(() => {});
+  const renderer = makeRenderer(), canvas = renderer.domElement;
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, 0.1, 300);
+  scene.environment = studioEnvironment(renderer); addLights(scene);
+  const W = 16, D = 7, H = 3.2;            // scalp block, top surface at y = 0
+
+  // follicle layout: rows from back to front, the front row is drawn in the cutaway
+  const ROWS = 6, COLS = 15, follicles = [];
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+    const front = r === ROWS - 1;
+    const x = -W / 2 + 0.7 + (c + (front ? 0.5 : Math.random() * 0.6 + 0.2)) * ((W - 1.4) / COLS);
+    const z = front ? D / 2 - 0.35 : -D / 2 + 0.5 + r * ((D - 1.2) / (ROWS - 1)) + (Math.random() - 0.5) * 0.5;
+    const seeded = Math.random() < 0.22;
+    follicles.push({ x, z, front, g: seeded ? 0.35 + Math.random() * 0.3 : 0.04, target: 0,
+      len: 2.6 + Math.random() * 1.6, rx: (Math.random() - 0.5) * 0.5, rz: (Math.random() - 0.5) * 0.5, ph: Math.random() * 6.28 });
+  }
+  follicles.forEach(f => { f.target = f.g; });
+
+  // block: textured cutaway front, skin top, plain sides
+  const skin = new THREE.MeshPhysicalMaterial({ map: skinTexture(), roughness: 0.62, clearcoat: 0.25, clearcoatRoughness: 0.5, color: 0xffffff });
+  const side = new THREE.MeshPhysicalMaterial({ color: 0xe2b29a, roughness: 0.7 });
+  const front = new THREE.MeshPhysicalMaterial({ map: cutawayTexture(follicles.filter(f => f.front), W), roughness: 0.75 });
+  const block = new THREE.Mesh(new THREE.BoxGeometry(W, H, D), [side, side, skin, side, front, side]);
+  block.position.y = -H / 2;
+  const stage = new THREE.Group(); stage.add(block); scene.add(stage);
+
+  // strands: one instanced, tapered cylinder per follicle, grown by scale
+  const strandGeo = new THREE.CylinderGeometry(0.018, 0.05, 1, 8, 1); strandGeo.translate(0, 0.5, 0);
+  const strandMat = new THREE.MeshPhysicalMaterial({ color: 0x241a14, roughness: 0.35, sheen: 1, sheenColor: new THREE.Color(0x8a6a50), sheenRoughness: 0.4 });
+  const strands = new THREE.InstancedMesh(strandGeo, strandMat, follicles.length);
+  stage.add(strands);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), s = new THREE.Vector3(), p = new THREE.Vector3();
+
+  // the bottle, aimed down at the scalp
+  const mats = materials(); mats.cap.opacity = 0.04; mats.rim.uniforms.tint.value.set(0xeef4ef); mats.rim.uniforms.k.value = 0.5;
+  const textures = Object.fromEntries(Object.entries(PRODUCTS).map(([k, v]) => [k, labelTexture(v, renderer)]));
+  const b = buildBottle({ ...PRODUCTS[start], nozzle: 1 }, textures[start], mats);
+  b.g.scale.setScalar(0.62); b.g.position.set(-5.2, 8.2, 0.6);
+  b.tilt.rotation.order = 'ZYX'; b.tilt.rotation.set(0, 0.25, -1.05);
+  scene.add(b.g);
+  let current = start, pending = null, spinT = 1, spinBase = 0;
+
+  const awake = () => follicles.filter(f => f.target >= 0.5).length;
+  const report = () => onCount?.(awake(), follicles.length);
+  const mist = new Mist(scene, [0.94, 0.97, 0.94], {
+    gravity: 5.5, drag: 1.6, floorY: 0, halfW: W / 2, halfD: D / 2,
+    onHit: at => {
+      let changed = false;
+      for (const f of follicles) {
+        const d = Math.hypot(f.x - at.x, f.z - at.z);
+        if (d < 1.4) { const before = f.target >= 0.5; f.target = Math.min(1, f.target + 0.05 * (1 - d / 1.4)); if (!before && f.target >= 0.5) changed = true; }
+      }
+      if (changed) report();
+    },
+  });
+  // The bottle's nozzle points outward; give the mist a downward push onto the scalp.
+  const spray = (sound = true) => {
+    b.press = 1; if (sound) hiss();
+    mist.emit(b, 0.78);
+  };
+  canvas.addEventListener('click', () => { touched = true; spray(); });
+  canvas.style.cursor = 'pointer';
+  let touched = false;
+
+  const pointer = pointerTracker();
+  let time = 0;
+  await renderer.compileAsync(scene, camera);
+  container.appendChild(canvas); container.classList.add('is-live');
+  report();
+  runLoop(container, renderer, camera, dt => {
+    time += reduceMotion ? 0 : dt; pointer.step(dt);
+    stage.rotation.y = -0.32 + pointer.x * 0.18; stage.rotation.x = 0.04 + pointer.y * 0.04;
+    scene.environmentRotation.set(pointer.y * 0.4, -pointer.x * 0.7, 0);
+    follicles.forEach((f, i) => {
+      f.g = THREE.MathUtils.damp(f.g, f.target, 1.6, dt);
+      const sway = Math.sin(time * 1.3 + f.ph) * 0.05 * f.g;
+      p.set(f.x, 0, f.z); e.set(f.rx * f.g + sway, 0, f.rz * f.g + sway * 0.6); q.setFromEuler(e);
+      s.set(0.8 + f.g * 0.9, Math.max(0.06, f.g * f.len), 0.8 + f.g * 0.9);
+      strands.setMatrixAt(i, m4.compose(p, q, s));
+    });
+    strands.instanceMatrix.needsUpdate = true;
+    // bottle: hover, press, label swap
+    b.g.position.y = 8.2 + Math.sin(time * 0.9) * 0.15;
+    if (spinT < 1) {
+      spinT = Math.min(1, spinT + dt / 1.1); const k = 1 - Math.pow(1 - spinT, 3);
+      b.spin.rotation.y = spinBase + k * Math.PI * 2;
+      if (pending && spinT >= 0.45) { b.labelMat.map = textures[pending]; b.labelMat.needsUpdate = true; current = pending; pending = null; }
+    }
+    b.press = Math.max(0, b.press - dt * 4); b.act.position.y = 11.7 - Math.sin(b.press * Math.PI) * 0.22;
+    mist.update(dt);
+    renderer.render(scene, camera);
+  }, (w, h) => {
+    const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const dist = Math.max(8.6 / t, 10.2 / (t * camera.aspect));
+    camera.position.set(0, dist * 0.42, dist); camera.lookAt(0, 2.6, 0);
+    mist.mat.uniforms.scale.value = h * renderer.getPixelRatio() * 0.9;
+  });
+  if (!reduceMotion) { setTimeout(() => !touched && spray(false), 900); setTimeout(() => !touched && spray(false), 2000); }
+  return {
+    spray: () => { touched = true; spray(); },
+    use: id => { if (id === current && !pending) return; pending = id; spinT = reduceMotion ? 0.999 : 0; spinBase = b.spin.rotation.y; },
+    reset: () => { follicles.forEach(f => { f.target = Math.random() < 0.22 ? 0.4 : 0.04; }); report(); },
+  };
+}
+
+function skinTexture() {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+  const x = c.getContext('2d');
+  x.fillStyle = '#eac3a0'; x.fillRect(0, 0, 1024, 512);
+  for (let i = 0; i < 2600; i++) {
+    x.fillStyle = `rgba(${150 + Math.random() * 40},${95 + Math.random() * 30},${70},${0.05 + Math.random() * 0.08})`;
+    x.beginPath(); x.arc(Math.random() * 1024, Math.random() * 512, 0.6 + Math.random() * 2.2, 0, Math.PI * 2); x.fill();
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+// The cut face: skin layers, fat cells and the front row of follicles, drawn as an illustration.
+function cutawayTexture(frontRow, W) {
+  const c = document.createElement('canvas'); c.width = 2048; c.height = 410;
+  const x = c.getContext('2d'), Hc = c.height, sx = c.width / W;
+  const g = x.createLinearGradient(0, 0, 0, Hc);
+  g.addColorStop(0, '#f1cfb0'); g.addColorStop(0.07, '#f1cfb0'); g.addColorStop(0.075, '#e8ad94');
+  g.addColorStop(0.58, '#df9f86'); g.addColorStop(0.6, '#f5e2c1'); g.addColorStop(1, '#f0d7ae');
+  x.fillStyle = g; x.fillRect(0, 0, c.width, Hc);
+  // fat cells
+  x.strokeStyle = 'rgba(196,150,100,0.45)'; x.lineWidth = 2;
+  for (let i = 0; i < 260; i++) { const cx = Math.random() * c.width, cy = Hc * (0.63 + Math.random() * 0.35), r = 10 + Math.random() * 14;
+    x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.stroke(); }
+  // dermis fibres
+  x.strokeStyle = 'rgba(200,120,100,0.25)'; x.lineWidth = 1.5;
+  for (let i = 0; i < 140; i++) { const y = Hc * (0.12 + Math.random() * 0.42), x0 = Math.random() * c.width;
+    x.beginPath(); x.moveTo(x0, y); x.bezierCurveTo(x0 + 40, y - 8, x0 + 80, y + 8, x0 + 130, y); x.stroke(); }
+  // follicles
+  for (const f of frontRow) {
+    const fx = (f.x + W / 2) * sx, deep = Hc * 0.66;
+    x.fillStyle = '#f6d3bf'; x.strokeStyle = '#c47e66'; x.lineWidth = 3;
+    x.beginPath(); x.moveTo(fx - 14, 0); x.bezierCurveTo(fx - 16, deep * 0.5, fx - 22, deep * 0.85, fx, deep);
+    x.bezierCurveTo(fx + 22, deep * 0.85, fx + 16, deep * 0.5, fx + 14, 0); x.closePath(); x.fill(); x.stroke();
+    x.strokeStyle = '#3a2a20'; x.lineWidth = 5; x.beginPath(); x.moveTo(fx, 0); x.lineTo(fx, deep - 22); x.stroke();
+    x.fillStyle = '#5b3a2a'; x.beginPath(); x.ellipse(fx, deep - 14, 15, 18, 0, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#f0a98f'; x.beginPath(); x.ellipse(fx, deep - 6, 6, 8, 0, 0, Math.PI * 2); x.fill();
+  }
+  // epidermis edge line
+  x.fillStyle = 'rgba(160,100,70,0.35)'; x.fillRect(0, Hc * 0.07, c.width, 2);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
