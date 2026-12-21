@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malt &amp; Co., four malt drinks in a cold can</title>
+<meta name="description" content="A concept site for Malt & Co., a fictional range of malt drinks: Lemon Malt, Peach Malt, Grape Malt and Malt 79.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ultra&family=Chivo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="slab">
+  <div class="container">
+    <a class="wordmark" href="#main" aria-label="Malt and Co., home">Malt &amp; Co.</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#flavours">Flavours</a></li>
+        <li><a href="#serve">How to drink it</a></li>
+      </ul>
+      <a class="btn btn--line" href="#buy">Where to buy</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero__grid">
+      <div>
+        <h1>Four malts, one cold can</h1>
+        <p class="lead">Lemon, Peach, Grape and Malt 79. Pick the one you open first.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#flavours">Pick your flavour</a>
+          <a class="link-bar" href="#buy">Where to buy</a>
+        </div>
+      </div>
+      <figure class="photo" data-slot="hero" data-alt="Your four cans lined up, or a can and a cold glass">
+        <img src="images/hero.jpg" width="1280" height="853" alt="Two lemon slices in sparkling water, full of small bubbles" style="object-position: 40% 50%" fetchpriority="high">
+      </figure>
+    </div>
+  </section>
+
+  <section class="flavours" id="flavours" aria-labelledby="flavours-h">
+    <div class="container">
+      <div class="flavours__head">
+        <h2 id="flavours-h">Pick your malt</h2>
+        <div class="tabs" role="tablist" aria-label="Flavours">
+          <button type="button" role="tab" id="t-lemon" aria-controls="p-lemon" aria-selected="true">Lemon Malt</button>
+          <button type="button" role="tab" id="t-peach" aria-controls="p-peach" aria-selected="false" tabindex="-1">Peach Malt</button>
+          <button type="button" role="tab" id="t-grape" aria-controls="p-grape" aria-selected="false" tabindex="-1">Grape Malt</button>
+          <button type="button" role="tab" id="t-79" aria-controls="p-79" aria-selected="false" tabindex="-1">Malt 79</button>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-lemon" aria-labelledby="t-lemon">
+        <figure class="photo" data-slot="lemon" data-alt="A can of Lemon Malt, close, on a plain light ground">
+          <img loading="lazy" src="images/lemon.jpg" width="1920" height="1280" alt="Thin lemon slices backlit on white, the segments glowing">
+        </figure>
+        <div>
+          <h3>Lemon Malt</h3>
+          <p class="lead">Sharp lemon over a soft, toasty malt.</p>
+          <dl class="label">
+            <div><dt>Tastes of</dt><dd>Lemon peel and toast</dd></div>
+            <div><dt>Goes with</dt><dd>Lunch on a hot day</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-peach" aria-labelledby="t-peach">
+        <figure class="photo" data-slot="peach" data-alt="A can of Peach Malt, close, on a plain light ground">
+          <img loading="lazy" src="images/peach.jpg" width="1920" height="1352" alt="Wooden crates full of ripe peaches stacked in an orchard shed" style="object-position: 50% 40%">
+        </figure>
+        <div>
+          <h3>Peach Malt</h3>
+          <p class="lead">Ripe peach, round and sweet, on the same malt.</p>
+          <dl class="label">
+            <div><dt>Tastes of</dt><dd>Stone fruit and honey</dd></div>
+            <div><dt>Goes with</dt><dd>A slow afternoon</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-grape" aria-labelledby="t-grape">
+        <figure class="photo" data-slot="grape" data-alt="A can of Grape Malt, close, on a plain light ground">
+          <img loading="lazy" src="images/grape.jpg" width="1920" height="2688" alt="Ripe dark grapes hanging under red autumn vine leaves" style="object-position: 50% 45%">
+        </figure>
+        <div>
+          <h3>Grape Malt</h3>
+          <p class="lead">Dark grape, deep and juicy, with a malty finish.</p>
+          <dl class="label">
+            <div><dt>Tastes of</dt><dd>Black grape and caramel</dd></div>
+            <div><dt>Goes with</dt><dd>Dinner, or after it</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-79" aria-labelledby="t-79">
+        <figure class="photo" data-slot="malt79" data-alt="A can of Malt 79, close, beading with cold">
+          <img loading="lazy" src="images/malt79.jpg" width="1920" height="1440" alt="Beads of condensation running down a cold glass">
+        </figure>
+        <div>
+          <h3>Malt 79</h3>
+          <p class="lead">No fruit at all. Just the malt, cold.</p>
+          <dl class="label">
+            <div><dt>Tastes of</dt><dd>Malt, plain and full</dd></div>
+            <div><dt>Goes with</dt><dd>Anything, any time</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="count" aria-labelledby="count-h">
+    <div class="container">
+      <p class="poster" aria-hidden="true">4</p>
+      <div class="halftone">
+        <div>
+          <h2 id="count-h">Four flavours, one malt underneath</h2>
+          <p>Every can starts the same way. The fruit is what changes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="serve" id="serve" aria-labelledby="serve-h">
+    <div class="container">
+      <h2 id="serve-h">How to drink it</h2>
+      <dl class="rows">
+        <div><dt>From the fridge</dt><dd>Cold, straight from the can.</dd></div>
+        <div><dt>Over ice</dt><dd>A tall glass, plenty of ice, poured slowly.</dd></div>
+        <div><dt>With food</dt><dd>Lemon with something fried, Grape with something sweet.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="buy" id="buy" aria-labelledby="buy-h">
+    <div class="container">
+      <div class="well">
+        <div>
+          <h2 id="buy-h">Ask for it by name</h2>
+          <p>Find Malt &amp; Co. at <span class="fill" data-fill="stockists">stockists to be announced</span>.</p>
+        </div>
+        <ul class="names">
+          <li>Lemon Malt</li>
+          <li>Peach Malt</li>
+          <li>Grape Malt</li>
+          <li>Malt 79</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="letter">
+  <div class="container">
+    <p class="sign">Cheers,<br>Malt &amp; Co.</p>
+    <div>
+      <p>Malt &amp; Co. is a fictional drinks brand. This site is a design concept showing how a small beverage range can look on the web.</p>
+      <p data-credits>Photographs: <a href="https://commons.wikimedia.org/wiki/File:Lemon_Series_(3047083562).jpg">THOR</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Zitronenscheiben_--_2025_--_7302.jpg">Dietmar Rabich</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Crates_of_peaches_in_the_orchard,_Delta_County,_Colo._LCCN2017877605.jpg">Russell Lee</a> (public domain), <a href="https://commons.wikimedia.org/wiki/File:Ripe_Zinfandel_grapes_in_Dry_Creek_Valley-8958.jpg">Frank Schulenburg</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Condensation_Zoomed_In.jpg">Doggo19292</a> (CC0), all via Wikimedia Commons.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const show = (t, focus) => {
+    tabs.forEach((b) => { const on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) t.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t));
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+  show(tabs[0]);
+})();
+</script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>
