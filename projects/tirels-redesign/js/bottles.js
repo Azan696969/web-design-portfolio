@@ -283,19 +283,20 @@ export async function mountHero(container, { onPick } = {}) {
 }
 
 // ---------------------------------------------------------------- explorer
-export async function mountExplorer(container, start = 'restore') {
+export async function mountExplorer(container, start = 'restore', { dark = false } = {}) {
   await document.fonts.ready.catch(() => {});
   const renderer = makeRenderer(), canvas = renderer.domElement;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, 0.1, 200);
   scene.environment = studioEnvironment(renderer); addLights(scene);
   const mats = materials();
+  if (dark) { mats.cap.opacity = 0.04; mats.rim.uniforms.tint.value.set(0xeef4ef); mats.rim.uniforms.k.value = 0.5; }
   const textures = Object.fromEntries(Object.entries(PRODUCTS).map(([k, p]) => [k, labelTexture(p, renderer)]));
   const b = buildBottle({ ...PRODUCTS[start] }, textures[start], mats);
   scene.add(b.g);
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(6, 2.4),
-    new THREE.MeshBasicMaterial({ map: radialTexture('rgba(20,30,20,0.45)', 'rgba(20,30,20,0)'), transparent: true, depthWrite: false }));
+    new THREE.MeshBasicMaterial({ map: radialTexture(dark ? 'rgba(0,0,0,0.6)' : 'rgba(20,30,20,0.45)', 'rgba(0,0,0,0)'), transparent: true, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = -8.2; scene.add(shadow);
-  const mist = new Mist(scene, [0.55, 0.6, 0.57]);
+  const mist = new Mist(scene, dark ? [0.92, 0.95, 0.92] : [0.55, 0.6, 0.57]);
 
   let current = start, pending = null, spinT = 1, spinBase = 0, idle = 0;
   const setNozzle = dir => { b.product.nozzle = dir; b.nozzle.position.x = 0.86 * dir; b.tip.position.x = 1.05 * dir; };
@@ -445,6 +446,9 @@ export async function mountGrow(container, { start = 'advanced', onCount } = {})
   const block = new THREE.Mesh(new THREE.BoxGeometry(W, H, D), [side, side, skin, side, front, side]);
   block.position.y = -H / 2;
   const stage = new THREE.Group(); stage.add(block); scene.add(stage);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.7, D * 2.6),
+    new THREE.MeshBasicMaterial({ map: radialTexture('rgba(0,0,0,0.55)', 'rgba(0,0,0,0)'), transparent: true, depthWrite: false }));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -H - 0.02; stage.add(ground);
 
   // strands: one instanced, tapered cylinder per follicle, grown by scale
   const strandGeo = new THREE.CylinderGeometry(0.018, 0.05, 1, 8, 1); strandGeo.translate(0, 0.5, 0);
