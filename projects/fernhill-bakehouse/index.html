@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernhill Bakehouse, sourdough and coffee on the corner</title>
+<meta name="description" content="A concept page for Fernhill Bakehouse, a fictional corner bakery selling sourdough, morning buns and espresso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600&family=Grenze:wght@400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="banner">
+  <div class="container">
+    <p>Open today, <span class="fill" data-fill="hours">hours to be confirmed</span></p>
+    <p>Whole loaves can be put aside at the counter</p>
+  </div>
+</div>
+
+<header class="bar">
+  <div class="container">
+    <a class="wordmark" href="#main" aria-label="Fernhill Bakehouse, home">Fernhill Bakehouse</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#week">This week</a></li>
+        <li><a href="#counter">The counter</a></li>
+        <li><a href="#visit">Find us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero__grid">
+      <div>
+        <h1>Sourdough on the corner, every morning</h1>
+        <p class="lead">Slow loaves, warm buns and espresso, baked and poured behind one counter.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#visit">Find the bakehouse</a>
+          <a class="btn" href="#week">See this week’s loaves</a>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <figure class="photo" data-slot="hero" data-alt="Your own loaf, close, on the bench or the cooling rack">
+          <img src="images/loaf-1280.jpg" srcset="images/loaf-1280.jpg 1280w, images/loaf-1920.jpg 1920w" sizes="(min-width: 60rem) 58vw, 100vw" width="4032" height="3024" alt="A round sourdough loaf with a dark crust and leaf-shaped scoring on a wooden board" style="object-position: 50% 55%" fetchpriority="high">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="week" id="week" aria-labelledby="week-h">
+    <div class="container">
+      <div class="week__head">
+        <h2 id="week-h">A different loaf each day</h2>
+        <p class="lead">The bench changes through the week. The country loaf never leaves.</p>
+      </div>
+      <table class="ledger">
+        <thead><tr><th scope="col"><span class="visually-hidden">Number</span></th><th scope="col">Day</th><th scope="col">The loaf</th><th scope="col">From the pastry bench</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1</td><td class="day">Tuesday</td><td class="loaf">Seeded rye</td><td class="bun">Cardamom buns</td></tr>
+          <tr><td class="n">2</td><td class="day">Wednesday</td><td class="loaf">Spelt and honey</td><td class="bun">Cinnamon knots</td></tr>
+          <tr><td class="n">3</td><td class="day">Thursday</td><td class="loaf">Olive and rosemary</td><td class="bun">Almond croissants</td></tr>
+          <tr><td class="n">4</td><td class="day">Friday</td><td class="loaf">Fruit and walnut</td><td class="bun">Morning buns</td></tr>
+          <tr><td class="n">5</td><td class="day">Saturday</td><td class="loaf">All of the above</td><td class="bun">Whatever is left by noon</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="making" aria-labelledby="making-h">
+    <div class="container making__grid">
+      <figure class="photo" data-slot="making" data-alt="Hands at your own bench, shaping or kneading the dough">
+        <img loading="lazy" src="images/kneading-1280.jpg" srcset="images/kneading-1280.jpg 1280w, images/kneading-1920.jpg 1920w" sizes="(min-width: 60rem) 55vw, 100vw" width="4291" height="3715" alt="Hands kneading a ball of dough on a floured pine board beside a bench scraper" style="object-position: 40% 40%">
+      </figure>
+      <div>
+        <h2 id="making-h">Mixed at night, shaped by hand</h2>
+        <dl class="facts">
+          <div><dt>The starter</dt><dd>Fed twice a day and folded into every loaf.</dd></div>
+          <div><dt>The proof</dt><dd>Slow and cold, overnight, for a crust that crackles.</dd></div>
+          <div><dt>The oven</dt><dd>Loaded before the street wakes up.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="counter" id="counter" aria-labelledby="counter-h">
+    <div class="container counter__head">
+      <h2 id="counter-h">On the counter by opening</h2>
+    </div>
+    <div class="rail-wrap">
+      <ul class="rail" tabindex="0" aria-label="What is on the counter">
+        <li><h3>Country sourdough</h3><div><p>Wheat, a little rye, a dark crust.</p><small>Bread</small></div></li>
+        <li><h3>Seeded rye</h3><div><p>Dense, sour, best sliced thin.</p><small>Bread</small></div></li>
+        <li><h3>Cardamom buns</h3><div><p>Knotted, sticky, gone first.</p><small>Pastry</small></div></li>
+        <li><h3>Almond croissants</h3><div><p>Yesterday’s butter dough, filled again.</p><small>Pastry</small></div></li>
+        <li><h3>Morning buns</h3><div><p>Orange zest and sugar.</p><small>Pastry</small></div></li>
+        <li><h3>Fruit and walnut</h3><div><p>For toast, with plenty of butter.</p><small>Bread</small></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="coffee" aria-labelledby="coffee-h">
+    <div class="container coffee__grid">
+      <div>
+        <h2 id="coffee-h">Coffee from the same bench</h2>
+        <dl class="index">
+          <div><dt>Espresso</dt><dd>A double shot. Every drink here starts with one.</dd></div>
+          <div><dt>Flat white</dt><dd>Whole milk or oat, small and strong.</dd></div>
+          <div><dt>Filter</dt><dd>One single origin, changed each week.</dd></div>
+          <div><dt>Something sweet</dt><dd>Ask what came out of the oven last.</dd></div>
+        </dl>
+      </div>
+      <figure class="photo" data-slot="coffee" data-alt="Your espresso machine mid-pour, or a cup on your counter">
+        <img loading="lazy" src="images/espresso-1280.jpg" srcset="images/espresso-1280.jpg 1280w, images/espresso-1920.jpg 1920w" sizes="(min-width: 60rem) 32vw, 100vw" width="4016" height="6016" alt="Espresso streaming from a chrome machine into two glass cups" style="object-position: 50% 45%">
+      </figure>
+    </div>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visit-h">
+    <div class="container">
+      <div>
+        <h2 id="visit-h">Come by the corner</h2>
+        <p class="lead">Take a loaf home, or stay for a coffee at the window bench.</p>
+      </div>
+      <dl class="where">
+        <div><dt>Address</dt><dd><span class="fill" data-fill="address">Address to be confirmed</span></dd></div>
+        <div><dt>Open</dt><dd>Tuesday to Saturday</dd></div>
+        <div><dt>Loaves put aside</dt><dd>Ask at the counter</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <div class="container">
+    <p class="wordmark">Fernhill Bakehouse</p>
+    <div>
+      <p>Fernhill Bakehouse is a fictional bakery. This page is a design concept, made to show how a small neighbourhood shop can look on the web.</p>
+      <p data-credits>Photographs: <a href="https://commons.wikimedia.org/wiki/File:Sourdough_bread.jpg">Anasuyas</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Kneading_bread_by_hand.jpg">Anna.Massini</a> (CC BY 4.0), <a href="https://commons.wikimedia.org/wiki/File:Espresso_coffee_pouring_from_retro_espresso_machine.jpg">Shixart1985</a> (CC BY 2.0), all via Wikimedia Commons.</p>
+    </div>
+  </div>
+</footer>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>
