@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tirels redesign concept</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f8f4;--card:#ffffff;--raised:#efefe9;--line:rgba(26,31,25,.09);
+  --t1:#1a1f19;--t2:#4f574d;--t3:#6b7368;
+  --brand:#2d3b29;--brand-hover:#3a4b35;--ink:#3b6a33;
+  --dark:#151a14;--dark-card:#1c221b;--dt1:#eef0ea;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --sans:"DM Sans",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+}
+:root{--dt2:#a7aea3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:15px;line-height:24px;background:var(--bg);color:var(--t1);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* concept bar */
+.concept{background:var(--t1);color:#dfe5da;font-size:13px;line-height:20px;text-align:center;padding:8px 20px}
+.concept a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+/* notice bar */
+.notice{background:var(--brand);color:#dfe5da;font-size:13px;line-height:20px}
+.notice .wrap{display:flex;justify-content:center;gap:24px;height:36px;align-items:center}
+.notice span+span::before{content:"·";margin-right:24px;color:#8c9a86}
+
+/* nav */
+.nav{border-bottom:1px solid var(--line);background:var(--bg)}
+.nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px}
+.links{display:flex;gap:32px;font-size:15px;color:var(--t2)}
+.links a{transition:color .15s var(--ease)}.links a:hover{color:var(--t1)}
+.logo{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--t1)}
+.logo b{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1;letter-spacing:-.04em}
+.logo small{font-size:11px;line-height:12px;font-weight:600;letter-spacing:.12em}
+.tools{display:flex;justify-content:flex-end;gap:8px}
+.icon-btn{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:8px;color:var(--t2);transition:background-color .15s var(--ease),color .15s var(--ease)}
+.icon-btn:hover{background:var(--raised);color:var(--t1)}
+.icon-btn .count{position:absolute;top:4px;right:2px;font:500 10px/16px var(--mono);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--t1);color:#fff;text-align:center}
+.menu-btn{display:none}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:8px;border:1px solid transparent;font:500 15px/1 var(--sans);cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .15s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--brand);color:#fff}.btn-primary:hover{background:var(--brand-hover)}
+.btn-secondary{background:var(--card);border-color:var(--line);color:var(--t1)}.btn-secondary:hover{border-color:rgba(26,31,25,.2)}
+.btn-sm{height:40px;padding:0 16px;font-size:14px;width:100%}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center;min-height:calc(100vh - 108px);padding-top:48px;padding-bottom:64px}
+.eyebrow{font:400 12px/16px var(--mono);color:var(--t3);margin:0 0 20px}
+h1{font-family:var(--serif);font-weight:500;font-size:64px;line-height:1.04;letter-spacing:-.025em;margin:0 0 20px}
+.sub{font-size:18px;line-height:28px;color:var(--t2);max-width:32rem;margin:0 0 32px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-visual{position:relative;aspect-ratio:7/6;width:100%}
+.hero-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:20px;background:#fff;transition:opacity .4s var(--ease)}
+.hero-visual canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.hero-visual.is-live img{opacity:0;pointer-events:none}
+.hero-visual .hint{position:absolute;left:0;right:0;bottom:0;text-align:center;font:400 12px/16px var(--mono);color:var(--t3);opacity:0;transition:opacity .4s var(--ease) .8s}
+.hero-visual.is-live .hint{opacity:1}
+.formula-line{display:flex;gap:24px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.formula-line div{font-size:13px;line-height:20px;color:var(--t3)}
+.formula-line b{display:block;font:500 13px/20px var(--mono);color:var(--t1)}
+
+/* section heads */
+section.block{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:40px}
+.kicker{font-size:14px;line-height:20px;color:var(--ink);margin:0 0 8px;font-weight:500}
+h2{font-family:var(--serif);font-weight:500;font-size:44px;line-height:1.1;letter-spacing:-.02em;margin:0}
+.head a{font-size:14px;color:var(--t2);border-bottom:1px solid var(--line);padding-bottom:2px;white-space:nowrap}
+
+/* products */
+.products{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.product{display:flex;flex-direction:column}
+.product .img{position:relative;aspect-ratio:385/460;border-radius:12px;overflow:hidden;background:#f1f1ef;margin-bottom:16px}
+.product .img img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
+.product:hover .img img{transform:scale(1.02)}
+.off{position:absolute;top:12px;left:12px;font:500 12px/16px var(--mono);padding:4px 8px;border-radius:6px;background:var(--card);color:var(--ink)}
+.product h3{font-size:15px;line-height:22px;font-weight:500;margin:0 0 4px}
+.product .formula{font:400 12px/18px var(--mono);color:var(--t3);margin:0 0 12px;min-height:36px}
+.price{display:flex;align-items:baseline;gap:8px;margin:auto 0 16px;font-variant-numeric:tabular-nums}
+.price b{font-weight:500;font-size:16px}
+.price s{font-size:13px;color:var(--t3)}
+.rating{margin-left:auto;font:400 12px/16px var(--mono);color:var(--t3);display:flex;gap:4px;align-items:center}
+.rating svg{width:12px;height:12px;fill:var(--t2);stroke:none}
+
+/* lab split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.split img{border-radius:16px;width:100%;aspect-ratio:1/1;object-fit:cover}
+.split p.body{font-size:17px;line-height:28px;color:var(--t2);margin:20px 0 24px;max-width:34rem}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font:400 12px/16px var(--mono);padding:6px 10px;border-radius:6px;border:1px solid var(--line);color:var(--t2)}
+
+/* dark science */
+.dark{background:var(--dark);color:var(--dt1)}
+.dark .kicker{color:#9fbf93}
+.dark .lede{font-size:17px;line-height:28px;color:var(--dt2);max-width:40rem;margin:20px 0 0}
+.dark-grid{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+.causes{display:grid;gap:16px}
+.cause{background:var(--dark-card);border:1px solid rgba(238,240,234,.07);border-radius:14px;padding:24px}
+.cause svg{color:var(--dt2);margin-bottom:16px}
+.cause h3{font-size:17px;line-height:24px;font-weight:500;margin:0 0 8px}
+.cause p{margin:0;color:var(--dt2)}
+.mech{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin-top:32px;font-size:14px;line-height:22px}
+.mech b{font:500 13px/22px var(--mono);color:var(--dt1)}
+.mech span{color:var(--dt2)}
+
+/* formulas */
+.formulas{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.formula-card{display:grid;grid-template-columns:1fr 200px;gap:24px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+.formula-card .who{font-size:14px;color:var(--ink);font-weight:500;margin:0 0 4px}
+.formula-card h3{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.15;margin:0 0 12px}
+.formula-card p{color:var(--t2);margin:0 0 20px}
+.label{border-top:1px solid var(--t1);font-family:var(--mono);font-size:13px;line-height:20px}
+.label div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.label div span:last-child{font-variant-numeric:tabular-nums}
+.formula-card img{border-radius:10px;width:100%;height:100%;object-fit:cover}
+.center{display:flex;justify-content:center;margin-top:40px}
+
+/* reviews */
+.reviews{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.review{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:20px}
+.review blockquote{margin:0;font-family:var(--serif);font-size:22px;line-height:32px}
+.who-row{display:flex;align-items:center;gap:12px;margin-top:auto}
+.avatar{width:36px;height:36px;border-radius:18px;background:var(--raised);display:grid;place-items:center;font-size:13px;font-weight:500;color:var(--t2)}
+.who-row b{font-weight:500;font-size:14px;display:block;line-height:20px}
+.who-row span{font-size:13px;color:var(--t3);line-height:20px}
+.stars{display:flex;gap:2px;margin-left:auto}.stars svg{width:14px;height:14px;fill:var(--t1);stroke:none}
+.placeholder blockquote{color:var(--t3);font-family:var(--mono);font-size:14px;line-height:22px}
+
+/* footer */
+footer{background:var(--brand);color:#dfe5da;padding:64px 0 32px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer .logo{align-items:flex-start;color:#fff}
+footer p{color:#b8c3b2;max-width:22rem;margin:16px 0 0}
+footer h4{font-size:14px;font-weight:500;color:#fff;margin:0 0 16px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:#b8c3b2;font-size:14px}
+footer ul a:hover{color:#fff}
+.legal{display:flex;justify-content:space-between;padding-top:24px;font-size:13px;color:#9aa894}
+
+/* floating */
+.wa{position:fixed;right:24px;bottom:24px;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 12px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.08);font-size:14px;font-weight:500;transition:border-color .15s var(--ease)}
+.wa:hover{border-color:rgba(26,31,25,.2)}
+.wa .dot{width:24px;height:24px;border-radius:12px;background:#25d366;display:grid;place-items:center}
+.wa .dot svg{width:14px;height:14px;fill:#fff}
+
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero .wrap>*{animation:rise .45s var(--ease) both}.hero .wrap>*:nth-child(2){animation-delay:.06s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media (max-width:1100px){.products{grid-template-columns:repeat(3,1fr)}.formulas{grid-template-columns:1fr}}
+@media (max-width:820px){
+  .wrap{padding:0 20px}
+  .notice .wrap{gap:12px;font-size:12px}.notice span:nth-child(n+2){display:none}
+  .links{display:none}.menu-btn{display:grid}
+  .nav .wrap{height:64px}
+  .hero .wrap{grid-template-columns:1fr;min-height:0;gap:24px;padding-top:32px;padding-bottom:48px}
+  .hero-visual{order:-1;aspect-ratio:1/1}
+  h1{font-size:40px}
+  .sub{font-size:16px;line-height:26px}
+  .actions .btn{flex:1}
+  .formula-line{gap:16px;flex-wrap:wrap}
+  section.block{padding:64px 0}
+  h2{font-size:32px}
+  .head{flex-direction:column;align-items:start;gap:12px}
+  .products{grid-template-columns:1fr 1fr;gap:24px 16px}
+  .product .formula{min-height:0}
+  .rating{display:none}
+  .split,.dark-grid,.reviews{grid-template-columns:1fr;gap:32px}
+  .formula-card{grid-template-columns:1fr;padding:20px}
+  .formula-card img{height:auto;aspect-ratio:4/3;order:-1}
+  .foot{grid-template-columns:1fr 1fr;gap:32px}.foot>div:first-child{grid-column:1/-1}
+  .legal{flex-direction:column;gap:4px}
+  .wa span.t{display:none}.wa{padding:0 10px;right:16px;bottom:16px}
+}
+</style></head><body>
+
+<div class="concept">Design concept, not the official Tirels site. Shop at <a href="https://tirels.com">tirels.com</a></div>
+<div class="notice"><div class="wrap"><span>Compounded hair growth formulas</span><span>Prescription-based only</span></div></div>
+
+<header class="nav"><div class="wrap">
+  <nav class="links"><a href="#">Home</a><a href="#shop">Catalogue</a><a href="#contact">Contact</a></nav>
+  <a class="icon-btn menu-btn" href="#" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
+  <a class="logo" href="#" aria-label="Tirels home"><b>TR</b><small>TIRELS</small></a>
+  <div class="tools">
+    <a class="icon-btn" href="#" aria-label="Account"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+    <a class="icon-btn" href="#" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+    <a class="icon-btn" href="#" aria-label="Cart, 0 items"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="count">0</span></a>
+  </div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">Hairoin hair growth sprays</p>
+    <h1>Treatment for hair loss, with every strength on the label</h1>
+    <p class="sub">Three compounded sprays built on minoxidil and finasteride, for male and female pattern hair loss. Pick the formula that fits your scalp, and see exactly what is in it.</p>
+    <div class="actions"><a class="btn btn-primary" href="#shop">Shop the sprays</a><a class="btn btn-secondary" href="#formulas">Compare formulas</a></div>
+    <div class="formula-line">
+      <div><b>Restore</b>Minoxidil 5%</div>
+      <div><b>Advanced</b>Minoxidil 8%</div>
+      <div><b>Grace</b>For women</div>
+    </div>
+  </div>
+  <div class="hero-visual" id="bottles" role="img" aria-label="Hairoin Restore, Advanced and Grace hair growth sprays, shown in 3D"><img src="img/hero.jpg" alt=""><span class="hint">Tap a bottle to spray</span></div>
+</div></section>
+
+<section class="block" id="shop" style="padding-top:64px"><div class="wrap">
+  <div class="head"><div><p class="kicker">Shop</p><h2>The range</h2></div><a href="#">View catalogue</a></div>
+  <div class="products">
+    <article class="product"><div class="img"><img src="img/silk-veil.jpg" alt="Silk Veil serum and box"><span class="off">−31%</span></div>
+      <h3>Silk Veil Anti-Frizz Leave-In Hair Serum</h3><p class="formula">Argan oil · Ceramides · Hyaluronic acid</p>
+      <div class="price"><b>Rs 1,999</b><s>Rs 2,895</s></div><a class="btn btn-primary btn-sm" href="#">Add to cart</a></article>
+    <article class="product"><div class="img"><img src="img/restore.jpg" alt="Hairoin Restore spray and box"><span class="off">−29%</span></div>
+      <h3>Hairoin Restore Hair Growth Spray</h3><p class="formula">Minoxidil 5% · Finasteride 0.25%</p>
+      <div class="price"><b>Rs 2,249</b><s>Rs 3,156</s><span class="rating"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>5.0</span></div><a class="btn btn-primary btn-sm" href="#">Add to cart</a></article>
+    <article class="product"><div class="img"><img src="img/grace.jpg" alt="Hairoin Grace spray and box"><span class="off">−33%</span></div>
+      <h3>Hairoin Grace Hair Growth Spray</h3><p class="formula">Minoxidil 5% · Saw palmetto 1%</p>
+      <div class="price"><b>Rs 1,999</b><s>Rs 2,984</s><span class="rating"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>5.0</span></div><a class="btn btn-primary btn-sm" href="#">Add to cart</a></article>
+    <article class="product"><div class="img"><img src="img/advanced.jpg" alt="Hairoin Advanced spray and box"><span class="off">−24%</span></div>
+      <h3>Hairoin Advanced Hair Growth Spray</h3><p class="formula">Minoxidil 8% · Finasteride 0.25%</p>
+      <div class="price"><b>Rs 3,249</b><s>Rs 4,287</s><span class="rating"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>5.0</span></div><a class="btn btn-primary btn-sm" href="#">Add to cart</a></article>
+    <article class="product"><div class="img"><img src="img/derma-stamp.jpg" alt="Adjustable derma stamp"><span class="off">−30%</span></div>
+      <h3>Adjustable Derma Stamp</h3><p class="formula">140 needles · 0.25–3.0 mm</p>
+      <div class="price"><b>Rs 1,999</b><s>Rs 2,863</s><span class="rating"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>5.0</span></div><a class="btn btn-primary btn-sm" href="#">Add to cart</a></article>
+  </div>
+</div></section>
+
+<section class="block" style="padding-top:0"><div class="wrap split">
+  <img src="img/lab.jpg" alt="Hairoin Restore spray on a lab bench">
+  <div>
+    <p class="kicker">How it is made</p>
+    <h2>Built around minoxidil and finasteride</h2>
+    <p class="body">Every Hairoin spray is built around minoxidil, finasteride and four supporting actives, not vague botanical extracts. Each one is listed on the bottle with its strength.</p>
+    <div class="tags"><span class="tag">Dermatologically tested</span><span class="tag">Lab-formulated</span><span class="tag">Compounded</span></div>
+  </div>
+</div></section>
+
+<section class="block dark"><div class="wrap dark-grid">
+  <div>
+    <p class="kicker">How hair loss works</p>
+    <h2>Formulated around what causes hair loss</h2>
+    <p class="lede">Male pattern hair loss is driven by DHT and shrinking follicles. Hairoin combines the actives used for each part of it in one spray.</p>
+    <div class="mech">
+      <b>Minoxidil</b><span>Stimulates follicles</span>
+      <b>Finasteride</b><span>Targets DHT</span>
+      <b>Biotin, panthenol</b><span>Support scalp health</span>
+    </div>
+  </div>
+  <div class="causes">
+    <div class="cause"><svg class="i" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7 15h10"/></svg>
+      <h3>The two most studied actives</h3><p>Minoxidil and finasteride are the two active ingredients most studied for androgenetic hair loss, with clinical trials spanning over 30 years. Hairoin combines both in a single topical formula, alongside caffeine and biotin to support follicle health.</p></div>
+    <div class="cause"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+      <h3>Two causes, treated together</h3><p>Hair thinning is typically driven by two factors: reduced blood flow to follicles, and DHT, a hormone that shrinks them over time. Minoxidil is studied for the first, finasteride for the second. Hairoin combines both instead of targeting just one.</p></div>
+  </div>
+</div></section>
+
+<section class="block" id="formulas"><div class="wrap">
+  <div class="head"><div><p class="kicker">Choose your strength</p><h2>What is in each spray</h2></div></div>
+  <div class="formulas">
+    <article class="formula-card">
+      <div>
+        <p class="who">For higher-strength support</p>
+        <h3>Hairoin Advanced</h3>
+        <p>For people who have already tolerated minoxidil well and want a stronger formula.</p>
+        <div class="label">
+          <div><span>Minoxidil</span><span>8%</span></div><div><span>Finasteride</span><span>0.25%</span></div>
+          <div><span>Caffeine</span><span>1%</span></div><div><span>Biotin</span><span>0.5%</span></div>
+          <div><span>Cetirizine</span><span>0.5%</span></div><div><span>Tretinoin</span><span>0.01%</span></div>
+          <div><span>Zinc</span><span>0.1%</span></div>
+        </div>
+      </div>
+      <img src="img/advanced.jpg" alt="Hairoin Advanced">
+    </article>
+    <article class="formula-card">
+      <div>
+        <p class="who">For first-time users and sensitive scalps</p>
+        <h3>Hairoin Restore</h3>
+        <p>The complete six-ingredient formula. Most people start here.</p>
+        <div class="label">
+          <div><span>Minoxidil</span><span>5%</span></div><div><span>Finasteride</span><span>0.25%</span></div>
+          <div><span>Caffeine</span><span>1%</span></div><div><span>Biotin</span><span>0.5%</span></div>
+          <div><span>Panthenol (B5)</span><span>1%</span></div><div><span>Tretinoin</span><span>0.01%</span></div>
+        </div>
+      </div>
+      <img src="img/restore.jpg" alt="Hairoin Restore">
+    </article>
+  </div>
+  <div class="center"><a class="btn btn-secondary" href="#shop">See all products</a></div>
+</div></section>
+
+<section class="block" style="padding-top:0"><div class="wrap">
+  <div class="head"><div><p class="kicker">Customer stories</p><h2>From people using Hairoin</h2></div></div>
+  <div class="reviews">
+    <figure class="review" style="margin:0">
+      <blockquote>“[…] my 4th month I have been using [Hairoin]. [Hair fall] is completely stopped, hair growth is better. Bs ye max 1 month me khtam ho jata he, otherwise everything good”</blockquote>
+      <figcaption class="who-row"><span class="avatar">HC</span><div><b>Hasham Chaudhary</b><span>Verified buyer</span></div>
+        <span class="stars" aria-label="5 out of 5"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg></span></figcaption>
+    </figure>
+    <figure class="review placeholder" style="margin:0">
+      <blockquote>[Second review from the site: quote, name and rating]</blockquote>
+      <figcaption class="who-row"><span class="avatar">–</span><div><b>[Customer name]</b><span>Verified buyer</span></div></figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <div class="foot">
+    <div><a class="logo" href="#"><b>TR</b><small>TIRELS</small></a><p>Hair care formulas for healthier, stronger, fuller-looking hair, made with clinically studied ingredients.</p></div>
+    <div><h4>Links</h4><ul><li><a href="#">Home</a></li><li><a href="#shop">Catalogue</a></li><li><a href="#contact">Contact us</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="#">Privacy policy</a></li><li><a href="#">Terms of service</a></li><li><a href="#">Shipping policy</a></li><li><a href="#">Return and refund policy</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="mailto:tirelsofficial@gmail.com">tirelsofficial@gmail.com</a></li><li><a class="mono" href="tel:+923719359561">+92 371 9359561</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Tirels. All rights reserved.</span><span>Redesign concept · original site by M Haroon</span></div>
+</div></footer>
+
+<a class="wa" href="#" aria-label="Chat on WhatsApp"><span class="dot"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.6-.1 1.2z"/></svg></span><span class="t">Chat with us</span></a>
+
+<script type="module">
+import { mountBottles } from './js/bottles.js';
+mountBottles(document.getElementById('bottles')).catch(e => console.warn('3D unavailable, showing photo', e));
+</script>
+</body></html>
