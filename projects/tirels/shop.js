@@ -67,7 +67,7 @@ const sumRows = () => { const t = totals(); return `<p class="sum-r"><span>Deliv
 function draw() {
   if (!lines().length) {
     $('#cartH').textContent = 'Cart'; $('#cartF').hidden = true;
-    $('#cartB').innerHTML = '<div class="empty"><p>Your cart is empty.</p><a class="btn" href="index.html#shop" data-close>Shop hair growth sprays</a></div>'; return;
+    $('#cartB').innerHTML = '<div class="empty"><p>Your cart is empty.</p><a class="btn" href="index.html#sprays" data-close>Choose your spray</a></div>'; return;
   }
   $('#cartF').hidden = false;
   view === 'cart' ? drawCart() : drawCheckout();
@@ -114,28 +114,28 @@ dlg.addEventListener('input', e => { const n = e.target.name; if (n in who) { wh
 $$('[data-chat]').forEach(a => { a.href = chat('Hello, I have a question about Tirels.'); a.target = '_blank'; a.rel = 'noopener'; });
 badge();
 
+/* header: leaves as you scroll down, returns when you scroll up */
+{ const top = $('.top'); let was = 0; addEventListener('scroll', () => { const y = scrollY; top.classList.toggle('away', y > 300 && y > was); top.classList.toggle('back', y > 300 && y < was - 2 || y > 300 && top.classList.contains('back') && y <= was); was = y; }, { passive: true }); }
+
 /* product page */
 const slot = $('#product');
 if (slot) {
-  const id = new URLSearchParams(location.search).get('p'), key = PRODUCTS[id] ? id : 'restore', p = PRODUCTS[key];
+  const id = new URLSearchParams(location.search).get('p'), key = PRODUCTS[id] ? id : 'restore', p = PRODUCTS[key], list = REVIEWS[key];
   document.title = `${p.name} | Tirels`;
-  $('#crumb').textContent = p.name;
-  const packs = p.packs.map((v, i) => { const save = p.packs[0] * (i + 1) - v; return `<label><input type="radio" name="pack" value="${i + 1}"${i ? '' : ' checked'}><span>${i + 1} ${i ? 'bottles' : 'bottle'}${save ? `<small>Save ${rs(save)}</small>` : ''}</span><b class="num">${rs(v)}</b></label>`; }).join('');
+  const packs = p.packs.map((v, i) => { const save = p.packs[0] * (i + 1) - v; return `<label><input type="radio" name="pack" value="${i + 1}"${i ? '' : ' checked'}><span>${i + 1} ${i ? 'bottles' : 'bottle'}${save ? `<small>Save ${rs(save)}</small>` : ''}</span><b>${rs(v)}</b></label>`; }).join('');
   const fold = (t, a, open) => `<details${open ? ' open' : ''}><summary>${t}</summary><div class="a">${a}</div></details>`;
-  slot.innerHTML = `<div class="ph"><img src="${p.img}" alt="${p.name}" width="1000" height="1200"></div>
-    <div><h1>${p.name}</h1><p class="for">${p.kind}. ${p.for}</p><p class="pr num">${rs(p.packs[0])} <s>${rs(p.was)}</s></p>${p.rating ? `<p style="margin-top:6px"><a class="u grey" href="#reviews">${p.rating} out of 5, ${REVIEWS[key].length} reviews</a></p>` : ''}
-    <p class="sum">${p.about}</p>${p.packs.length > 1 ? `<fieldset class="opts"><legend class="sr">Choose a pack</legend>${packs}</fieldset>` : '<br>'}
-    <button type="button" class="btn full" id="buy">Add to cart</button><p class="ship">Cash on delivery across Pakistan. Free delivery from ${rs(STORE.freeFrom)}.</p>
-    ${p.inside ? fold('What is inside', `<ul class="ing">${p.inside.map(([n, v]) => `<li><span>${n}</span>${v ? `<span class="num">${v}</span>` : ''}</li>`).join('')}</ul>`, true) : ''}
-    ${fold('How to use', p.use || SPRAY_USE, !p.inside)}${fold('Before you use it', p.safety)}${p.rx ? fold('Why the bottle may not look full', AIRLESS) : ''}${fold('Delivery', `${rs(STORE.delivery)} across Pakistan, free from ${rs(STORE.freeFrom)}. Orders leave Okara within 24 hours on working days. Major cities take 2 to 4 working days, other areas 3 to 6.`)}</div>`;
-  // reviews, in the store's own order
-  const list = REVIEWS[key];
+  slot.innerHTML = `<div class="ph"><img src="${p.img}" alt="${p.name} on a stone ledge in sunlight" width="1200" height="1400"><div class="leaf a"></div></div>
+    <div class="tx"><h1>${p.name.replace('Hairoin ', 'Hairoin<br>')}</h1><p class="for">${p.kind}. ${p.for}</p><p class="pr">${rs(p.packs[0])} <s>${rs(p.was)}</s></p>${list ? `<p class="ra"><a href="#reviews">${p.rating} out of 5, ${list.length} reviews</a></p>` : ''}
+    <p class="sum">${p.about}</p>${p.packs.length > 1 ? `<fieldset class="opts"><legend class="sr">Choose a pack</legend>${packs}</fieldset>` : ''}
+    <button type="button" class="btn full" id="buy">Add to cart</button><p class="ship">Cash on delivery across Pakistan. Free delivery above ${rs(STORE.freeFrom)}.</p>
+    ${p.inside ? fold('What is inside', `<ul class="ing">${p.inside.map(([n, v]) => `<li><span>${n}</span>${v ? `<span>${v}</span>` : ''}</li>`).join('')}</ul>`, true) : ''}
+    ${fold('How to use', p.use || SPRAY_USE, !p.inside)}${fold('Before you use it', p.safety)}${p.rx ? fold('Why the bottle may not look full', AIRLESS) : ''}${fold('Delivery', `${rs(STORE.delivery)} across Pakistan, free above ${rs(STORE.freeFrom)}. Orders leave Okara within 24 hours on working days. Major cities take 2 to 4 working days, other areas 3 to 6.`)}</div>`;
   if (list) {
-    const row = ([n, s, d, x]) => `<li><p class="by"><b>${esc(n)}</b><span class="num">${s} out of 5</span><time datetime="${d}">${new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p><p>${esc(x)}</p></li>`;
+    const row = ([n, s, d, x]) => `<li><p class="by"><b>${esc(n)}</b> ${s} out of 5, <time datetime="${d}">${new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p><p>${esc(x)}</p></li>`;
     const box = $('#reviews'); box.hidden = false;
-    box.innerHTML = `<div class="head"><h2>Reviews</h2><p class="grey num">${p.rating} out of 5 from ${list.length} reviews</p></div><ul class="revs">${list.slice(0, 6).map(row).join('')}</ul>${list.length > 6 ? `<button type="button" class="btn alt" id="all">Show all ${list.length} reviews</button>` : ''}<p class="small">Copied from tirels.com exactly as customers wrote them. Results vary from person to person.</p>`;
+    box.innerHTML = `<h2>${list.length} reviews</h2><p class="avg">${p.rating} out of 5. Copied from tirels.com exactly as customers wrote them. Results vary.</p><ul class="revs">${list.slice(0, 6).map(row).join('')}</ul>${list.length > 6 ? `<button type="button" class="btn" id="all">Show all ${list.length}</button>` : ''}`;
     $('#all')?.addEventListener('click', e => { $('.revs').innerHTML = list.map(row).join(''); e.target.remove(); });
   }
   $('#buy').addEventListener('click', () => { setQty(key, (cart[key] || 0) + +($('[name=pack]:checked')?.value || 1)); openCart(); });
-  $('#more').innerHTML = Object.keys(PRODUCTS).filter(k => k !== key).slice(0, 3).map(k => { const q = PRODUCTS[k]; return `<article class="card"><a class="ph" href="product.html?p=${k}" tabindex="-1" aria-hidden="true"><img src="${q.img}" alt="" width="1000" height="1200" loading="lazy"></a><div class="in"><h3><a href="product.html?p=${k}">${q.name}</a></h3><p class="grey">${q.for}</p><p class="cost num"><b>${rs(q.packs[0])}</b><s>${rs(q.was)}</s></p></div></article>`; }).join('');
+  $('#more').innerHTML = Object.keys(PRODUCTS).filter(k => k !== key).slice(0, 3).map(k => { const q = PRODUCTS[k]; return `<li><a class="pic" href="product.html?p=${k}" tabindex="-1" aria-hidden="true"><img src="${q.img}" alt="" width="1200" height="1400" loading="lazy"></a><h3><a href="product.html?p=${k}">${q.name.replace('Hairoin ', '').replace('Adjustable ', '')}</a></h3><p>${q.for}</p><p class="cost">${rs(q.packs[0])}</p></li>`; }).join('');
 }
