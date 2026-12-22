@@ -3,17 +3,18 @@ const STORE = { live: false, whatsapp: '923719359561', delivery: 250, freeFrom: 
 
 // packs = price for 1, 2 and 3 pieces, as listed by Tirels
 const PRODUCTS = {
-  restore: { name: 'Hairoin Restore', kind: 'Hair growth spray', for: 'For men starting treatment', img: 'img/restore.webp', packs: [2249, 4318, 6477], was: 3156, rx: true, rating: '4.77 out of 5, 52 reviews',
+  restore: { name: 'Hairoin Restore', kind: 'Hair growth spray', for: 'For men starting treatment', img: 'img/restore.webp', packs: [2249, 4318, 6477], was: 3156, rx: true, rating: '4.77',
     about: 'The starting formula in the Hairoin range. Minoxidil supports hair growth, and finasteride helps block DHT, the hormone behind male pattern hair loss.',
     inside: [['Minoxidil', '5%'], ['Caffeine', '1%'], ['Panthenol', '1%'], ['Biotin', '0.5%'], ['Finasteride', '0.25%'], ['Tretinoin', '0.01%']],
     safety: 'For men only. This is a prescription formula, so speak to a doctor before you use it.' },
-  advanced: { name: 'Hairoin Advanced', kind: 'Hair growth spray', for: 'For men used to 5% minoxidil', img: 'img/advanced.webp', packs: [3249, 6238, 9357], was: 4287, rx: true,
+  advanced: { name: 'Hairoin Advanced', kind: 'Hair growth spray', for: 'For men used to 5% minoxidil', img: 'img/advanced.webp', packs: [3249, 6238, 9357], was: 4287, rx: true, rating: '4.89',
     about: 'A stronger formula with 8% minoxidil. It is the next step for men who have already used 5% without problems. If you are new to minoxidil, start with Restore.',
-    inside: [['Minoxidil', '8%'], ['Zinc', '3%'], ['Caffeine', '1%'], ['Biotin', '0.5%'], ['Finasteride', '0.25%'], ['Tretinoin', '0.01%']],
+    inside: [['Minoxidil', '8%'], ['Zinc', '3%'], ['Caffeine', '1%'], ['Cetirizine', '1%'], ['Biotin', '0.5%'], ['Finasteride', '0.25%'], ['Tretinoin', '0.01%']],
     safety: 'For men only. Not for first-time minoxidil users. This is a prescription formula, so speak to a doctor before you use it.' },
-  grace: { name: 'Hairoin Grace', kind: 'Hair growth spray', for: 'For women, without finasteride', img: 'img/grace.webp', packs: [1999, 3798, 5697], was: 2984, rx: true,
+  grace: { name: 'Hairoin Grace', kind: 'Hair growth spray', for: 'For women, without finasteride', img: 'img/grace.webp', packs: [1999, 3798, 5697], was: 2984, rx: true, rating: '5.00',
     about: 'Made for female pattern hair loss. It combines 5% minoxidil with saw palmetto and melatonin, and contains no finasteride.',
-    inside: [['Minoxidil', '5%'], ['Saw palmetto', '1%'], ['Caffeine', '1%'], ['Panthenol', '1%'], ['Melatonin', '0.1%'], ['Tretinoin', '0.01%']],
+    inside: [['Minoxidil', '5%'], ['Saw palmetto', '1%'], ['Caffeine', '1%'], ['Panthenol', '1%'], ['Glycerine', '1%'], ['Melatonin', '0.1%'], ['Tretinoin', '0.01%']],
+    use: 'Part your hair and spray 3 to 6 pumps on the thinning areas of a dry scalp, morning and night. Massage for 10 to 15 seconds, let it dry, then wash your hands.',
     safety: 'Do not use during pregnancy, while breastfeeding or when trying to conceive. This is a prescription formula, so speak to a doctor before you use it.' },
   silk: { name: 'Silk Veil', kind: 'Leave-in hair serum', for: 'For dry, frizzy hair', img: 'img/silk.webp', packs: [1999], was: 2895,
     about: 'A leave-in serum that smooths frizz and adds shine. It is a finishing product, not a hair growth treatment.',
@@ -25,7 +26,9 @@ const PRODUCTS = {
     use: 'Clean the needles with 70% alcohol before and after every use. Press straight down on a clean, dry scalp, and do not drag it across the skin.',
     safety: 'For one person only, never share it. Wait 12 hours before you apply any spray. Do not use it on broken or infected skin.' },
 };
-const SPRAY_USE = 'Apply to a clean, dry scalp where hair is thinning. Massage in gently, then wash your hands. Follow the frequency your doctor gives you.';
+const SPRAY_USE = 'Spray directly on the thinning areas of your scalp, not on your hair. Massage gently for one minute. Use it twice daily, or as your doctor advises, and wash your hands afterwards.';
+
+const AIRLESS = 'The bottle is airless. A plate inside moves up with every pump and pushes the liquid out, so there is no tube, and the level can look low when it is new.';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -120,11 +123,19 @@ if (slot) {
   const packs = p.packs.map((v, i) => { const save = p.packs[0] * (i + 1) - v; return `<label><input type="radio" name="pack" value="${i + 1}"${i ? '' : ' checked'}><span>${i + 1} ${i ? 'bottles' : 'bottle'}${save ? `<small>Save ${rs(save)}</small>` : ''}</span><b class="num">${rs(v)}</b></label>`; }).join('');
   const fold = (t, a, open) => `<details${open ? ' open' : ''}><summary>${t}</summary><div class="a">${a}</div></details>`;
   slot.innerHTML = `<div class="ph"><img src="${p.img}" alt="${p.name}" width="1000" height="1200"></div>
-    <div><h1>${p.name}</h1><p class="for">${p.kind}. ${p.for}</p><p class="pr num">${rs(p.packs[0])} <s>${rs(p.was)}</s></p>${p.rating ? `<p class="grey" style="margin-top:6px">${p.rating}</p>` : ''}
+    <div><h1>${p.name}</h1><p class="for">${p.kind}. ${p.for}</p><p class="pr num">${rs(p.packs[0])} <s>${rs(p.was)}</s></p>${p.rating ? `<p style="margin-top:6px"><a class="u grey" href="#reviews">${p.rating} out of 5, ${REVIEWS[key].length} reviews</a></p>` : ''}
     <p class="sum">${p.about}</p>${p.packs.length > 1 ? `<fieldset class="opts"><legend class="sr">Choose a pack</legend>${packs}</fieldset>` : '<br>'}
     <button type="button" class="btn full" id="buy">Add to cart</button><p class="ship">Cash on delivery across Pakistan. Free delivery from ${rs(STORE.freeFrom)}.</p>
     ${p.inside ? fold('What is inside', `<ul class="ing">${p.inside.map(([n, v]) => `<li><span>${n}</span>${v ? `<span class="num">${v}</span>` : ''}</li>`).join('')}</ul>`, true) : ''}
-    ${fold('How to use', p.use || SPRAY_USE, !p.inside)}${fold('Before you use it', p.safety)}${fold('Delivery', `${rs(STORE.delivery)} across Pakistan, free from ${rs(STORE.freeFrom)}. Usually 2 to 4 days in major cities and 3 to 6 days elsewhere.`)}</div>`;
+    ${fold('How to use', p.use || SPRAY_USE, !p.inside)}${fold('Before you use it', p.safety)}${p.rx ? fold('Why the bottle may not look full', AIRLESS) : ''}${fold('Delivery', `${rs(STORE.delivery)} across Pakistan, free from ${rs(STORE.freeFrom)}. Orders leave Okara within 24 hours on working days. Major cities take 2 to 4 working days, other areas 3 to 6.`)}</div>`;
+  // reviews, in the store's own order
+  const list = REVIEWS[key];
+  if (list) {
+    const row = ([n, s, d, x]) => `<li><p class="by"><b>${esc(n)}</b><span class="num">${s} out of 5</span><time datetime="${d}">${new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p><p>${esc(x)}</p></li>`;
+    const box = $('#reviews'); box.hidden = false;
+    box.innerHTML = `<div class="head"><h2>Reviews</h2><p class="grey num">${p.rating} out of 5 from ${list.length} reviews</p></div><ul class="revs">${list.slice(0, 6).map(row).join('')}</ul>${list.length > 6 ? `<button type="button" class="btn alt" id="all">Show all ${list.length} reviews</button>` : ''}<p class="small">Copied from tirels.com exactly as customers wrote them. Results vary from person to person.</p>`;
+    $('#all')?.addEventListener('click', e => { $('.revs').innerHTML = list.map(row).join(''); e.target.remove(); });
+  }
   $('#buy').addEventListener('click', () => { setQty(key, (cart[key] || 0) + +($('[name=pack]:checked')?.value || 1)); openCart(); });
   $('#more').innerHTML = Object.keys(PRODUCTS).filter(k => k !== key).slice(0, 3).map(k => { const q = PRODUCTS[k]; return `<article class="card"><a class="ph" href="product.html?p=${k}" tabindex="-1" aria-hidden="true"><img src="${q.img}" alt="" width="1000" height="1200" loading="lazy"></a><div class="in"><h3><a href="product.html?p=${k}">${q.name}</a></h3><p class="grey">${q.for}</p><p class="cost num"><b>${rs(q.packs[0])}</b><s>${rs(q.was)}</s></p></div></article>`; }).join('');
 }
