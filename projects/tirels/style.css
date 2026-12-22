@@ -154,3 +154,14 @@ dialog{border:0;padding:0;margin:0 0 0 auto;width:min(500px,100vw);height:100dvh
   .pics.three{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;gap:12px}.pics li{flex:0 0 76%;scroll-snap-align:center}
   .dr header,.dr .body,.dr footer{padding-inline:20px}
 }
+
+/* big monitors: the small text grows with the picture */
+@media (min-width:1700px){
+  body{font-size:clamp(17px,.95vw,30px)}dialog{font-size:17px}
+  .note,.med{font-size:.8em}.logo{font-size:1.3em}.logo img{height:2.4em}[data-count]{font-size:.78em;line-height:1.7;min-width:1.7em;border-radius:1em}
+  .btn{min-height:3.15em;padding:.7em 1.8em}.track .btn{min-height:3em}.say p{font-size:1.45vw}.say .s{font-size:.9em}
+  .diary h3,.feel h2{font-size:1em}.diary li p,.feel figcaption{font-size:.95em}.diary li{width:min(47%,1240px)}.diary blockquote{font-size:clamp(26px,2.6vw,84px)}.day span{font-size:.9em}.day b{font-size:clamp(34px,2.7vw,80px)}
+  .track h3{font-size:clamp(28px,2.3vw,74px)}.feel blockquote{font-size:clamp(38px,6.2vw,200px)}.big{font-size:clamp(27px,3vw,96px)}.foot .mark{width:clamp(150px,17vw,520px)}.tip{left:calc(50% + clamp(150px,17vw,520px)*.155)}
+  summary{padding-block:1.05em}summary::after{top:1.7em}
+  .pdp .tx{max-width:min(50vw,1100px)}.pdp h1{font-size:clamp(46px,5vw,150px)}.pdp .for,.revs li>p:last-child{font-size:1.1em}.pdp .pr{font-size:1.4em}.pdp .pr s,.opts small,.by b{font-size:.9em}.pdp .ship,.revs .by,.small{font-size:.88em}
+}
