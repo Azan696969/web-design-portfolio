@@ -61,7 +61,7 @@ const badge = () => $$('[data-count]').forEach(e => { e.textContent = lines().re
 document.body.insertAdjacentHTML('beforeend', `<dialog id="cart" aria-labelledby="cartH"><div class="dr"><header><h2 id="cartH" tabindex="-1"></h2><button type="button" data-close>Close</button></header><div class="body" id="cartB"></div><footer id="cartF"></footer></div></dialog>`);
 const dlg = $('#cart');
 let view = 'cart';
-function openCart(v = 'cart') { view = v; draw(); if (!dlg.open) dlg.showModal(); $('#cartH').focus({ preventScroll: true }); }
+function openCart(v = 'cart') { view = v; $$('dialog[open]').forEach(x => x !== dlg && x.close()); draw(); if (!dlg.open) dlg.showModal(); $('#cartH').focus({ preventScroll: true }); }
 const sumRows = () => { const t = totals(); return `<p class="sum-r"><span>Delivery</span><span class="num">${t.delivery ? rs(t.delivery) : 'Free'}</span></p><p class="sum-r t"><span>Total</span><span class="num">${rs(t.total)}</span></p>`; };
 
 function draw() {
@@ -103,31 +103,30 @@ function place() {
 document.addEventListener('click', e => {
   if (e.target === dlg) return dlg.close();
   const b = e.target.closest('button,a'); if (!b) return; const d = b.dataset;
-  if (d.add) { setQty(d.add, (cart[d.add] || 0) + 1); openCart(); }
+  if (d.add) { setQty(d.add, (cart[d.add] || 0) + +(d.n || 1)); openCart(); }
   else if ('cart' in d) openCart();
-  else if ('close' in d) dlg.close();
+  else if ('close' in d) b.closest('dialog')?.close();
   else if (d.view) openCart(d.view);
   else if (d.q) { setQty(d.q, (cart[d.q] || 0) + +d.d); draw(); $(`[data-q=${d.q}][data-d="${d.d}"]`)?.focus(); }
   else if ('place' in d) place();
 });
 dlg.addEventListener('input', e => { const n = e.target.name; if (n in who) { who[n] = e.target.value; const f = e.target.closest('.bad'); if (f && good[n](who[n])) f.classList.remove('bad'); } });
-$$('[data-chat]').forEach(a => { a.href = chat('Hello, I have a question about Tirels.'); a.target = '_blank'; a.rel = 'noopener'; });
 badge();
 
 /* header: leaves as you scroll down, returns when you scroll up */
-{ const top = $('.top'); let was = 0; addEventListener('scroll', () => { const y = scrollY; top.classList.toggle('away', y > 300 && y > was); top.classList.toggle('back', y > 300 && y < was - 2 || y > 300 && top.classList.contains('back') && y <= was); was = y; }, { passive: true }); }
+{ const top = $('.top'), wa = $('#product') ? null : $('.wa'); let was = 0; addEventListener('scroll', () => { const y = scrollY; wa?.classList.toggle('on', y > innerHeight * .6); top.classList.toggle('away', y > 300 && y > was); top.classList.toggle('back', y > 300 && y < was - 2 || y > 300 && top.classList.contains('back') && y <= was); was = y; }, { passive: true }); }
 
 /* product page */
 const slot = $('#product');
 if (slot) {
   const id = new URLSearchParams(location.search).get('p'), key = PRODUCTS[id] ? id : 'restore', p = PRODUCTS[key], list = REVIEWS[key];
   document.title = `${p.name} | Tirels`;
-  const packs = p.packs.map((v, i) => { const save = p.packs[0] * (i + 1) - v; return `<label><input type="radio" name="pack" value="${i + 1}"${i ? '' : ' checked'}><span>${i + 1} ${i ? 'bottles' : 'bottle'}${save ? `<small>Save ${rs(save)}</small>` : ''}</span><b>${rs(v)}</b></label>`; }).join('');
+  const packs = p.packs.map((v, i) => { const save = p.packs[0] * (i + 1) - v; return `<label><input type="radio" name="pack" value="${i + 1}"${i ? '' : ' checked'}><span>${i + 1} ${i ? 'bottles' : 'bottle'}${save ? `<small>Save ${rs(save)}${v >= STORE.freeFrom ? ', free delivery' : ''}</small>` : ''}</span><b>${rs(v)}</b></label>`; }).join('');
   const fold = (t, a, open) => `<details${open ? ' open' : ''}><summary>${t}</summary><div class="a">${a}</div></details>`;
   slot.innerHTML = `<div class="ph"><img src="${p.img}" alt="${p.name} on a stone ledge in sunlight" width="1200" height="1400"><div class="leaf a"></div></div>
     <div class="tx"><h1>${p.name.replace('Hairoin ', 'Hairoin<br>')}</h1><p class="for">${p.kind}. ${p.for}</p><p class="pr">${rs(p.packs[0])} <s>${rs(p.was)}</s></p>${list ? `<p class="ra"><a href="#reviews">${p.rating} out of 5, ${list.length} reviews</a></p>` : ''}
     <p class="sum">${p.about}</p>${p.packs.length > 1 ? `<fieldset class="opts"><legend class="sr">Choose a pack</legend>${packs}</fieldset>` : ''}
-    <button type="button" class="btn full" id="buy">Add to cart</button><p class="ship">Cash on delivery across Pakistan. Free delivery above ${rs(STORE.freeFrom)}.</p>
+    <button type="button" class="btn full" id="buy">Add to cart</button><p class="ship">Cash on delivery across Pakistan. Free delivery above ${rs(STORE.freeFrom)}. <a href="#" data-chat>Ask on WhatsApp</a></p>
     ${p.inside ? fold('What is inside', `<ul class="ing">${p.inside.map(([n, v]) => `<li><span>${n}</span>${v ? `<span>${v}</span>` : ''}</li>`).join('')}</ul>`, true) : ''}
     ${fold('How to use', p.use || SPRAY_USE, !p.inside)}${fold('Before you use it', p.safety)}${p.rx ? fold('Why the bottle may not look full', AIRLESS) : ''}${fold('Delivery', `${rs(STORE.delivery)} across Pakistan, free above ${rs(STORE.freeFrom)}. Orders leave Okara within 24 hours on working days. Major cities take 2 to 4 working days, other areas 3 to 6.`)}</div>`;
   if (list) {
@@ -139,3 +138,4 @@ if (slot) {
   $('#buy').addEventListener('click', () => { setQty(key, (cart[key] || 0) + +($('[name=pack]:checked')?.value || 1)); openCart(); });
   $('#more').innerHTML = Object.keys(PRODUCTS).filter(k => k !== key).slice(0, 3).map(k => { const q = PRODUCTS[k]; return `<li><a class="pic" href="product.html?p=${k}" tabindex="-1" aria-hidden="true"><img src="${q.img}" alt="" width="1200" height="1400" loading="lazy"></a><h3><a href="product.html?p=${k}">${q.name.replace('Hairoin ', '').replace('Adjustable ', '')}</a></h3><p>${q.for}</p><p class="cost">${rs(q.packs[0])}</p></li>`; }).join('');
 }
+$$('[data-chat]').forEach(a => { a.href = chat('Hello, I have a question about Tirels.'); a.target = '_blank'; a.rel = 'noopener'; });

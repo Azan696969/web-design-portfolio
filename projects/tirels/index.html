@@ -10,12 +10,13 @@
 <link rel="icon" href="img/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body class="home">
-<header class="top"><a class="logo" href="index.html"><img src="img/mark.png" alt="" width="32" height="40"><span>Tirels</span></a>
+<p class="strip">Free delivery above Rs 3,999</p>
+<header class="top"><button type="button" class="burger" data-menu aria-label="Menu"><i></i></button><a class="logo" href="index.html"><img src="img/mark.png" alt="" width="32" height="40"><span>Tirels</span></a>
   <p class="note">Design concept, not the official store. <a href="https://tirels.com">Visit tirels.com</a></p>
-  <nav aria-label="Main"><a href="index.html#sprays">Sprays</a><a href="index.html#delivery">Delivery</a><button type="button" data-cart>Cart <span data-count>0</span></button></nav>
+  <nav aria-label="Main"><button type="button" class="wide" data-find>Find your spray</button><a href="index.html#sprays">Shop</a><a href="index.html#delivery">Delivery</a><button type="button" data-cart>Cart <span data-count>0</span></button></nav>
 </header>
 <main>
 <section class="hero">
@@ -24,26 +25,21 @@
   <picture class="lay goods"><source media="(max-width:900px)" srcset="img/hero-m-p.webp"><img src="img/hero-p.webp" alt="Hairoin Restore, Advanced and Grace hair growth sprays standing on a stone ledge in sunlight" width="2880" height="1640" fetchpriority="high"></picture>
   <div class="leaf a" aria-hidden="true"></div><div class="leaf b" aria-hidden="true"></div>
   <i data-a class="h1"></i><i data-a class="h2"></i><i data-a class="h3"></i>
-  <div class="say"><p>Hair grows slowly. Hairoin is a daily spray for people who are ready to stick with it.</p><a class="btn" href="#sprays">Choose your spray</a><p class="s">From Rs 1,999. Cash on delivery across Pakistan.</p></div>
+  <div class="say"><p>Hair grows slowly. Hairoin is a daily spray for people who are ready to stick with it.</p><div class="go"><button type="button" class="btn" data-find>Find your spray</button><a href="#sprays">See all products</a></div><p class="s">From Rs 1,999. Cash on delivery across Pakistan.</p></div>
 </section>
 
-<section class="diary"><div class="drift" aria-hidden="true"><b></b></div>
-  <div class="open"><i data-a></i><h2>Seven customers, from the first week to the sixth month</h2><p>In their own words, copied from tirels.com. Results vary from person to person.</p></div>
-  <ol>
-  <li class="l"><i data-a></i><h3>Week one</h3><blockquote>No irritation at all like other so called famous brands. My husband is very much satisfied.</blockquote><p>sidra amin, 5 out of 5. <a href="product.html?p=restore">Hairoin Restore</a></p></li>
-  <li class="r"><i data-a></i><h3>Week seven</h3><blockquote>Its just my 7th week and hairfall phle se kfi bhtr ha</blockquote><p>Ayiza, 5 out of 5. <a href="product.html?p=grace">Hairoin Grace</a></p></li>
-  <li class="l"><i data-a></i><h3>Month two</h3><blockquote>Hair fall has reduced a lot and I can already see small baby hairs near my hairline.</blockquote><p>Ali Raza, 4 out of 5. <a href="product.html?p=restore">Hairoin Restore</a></p></li>
-  <li class="r"><i data-a></i><h3>Month three</h3><blockquote>I have started seeing little baby hair around my hairline I am not sure if its due to this spray its my 3rd month</blockquote><p>Ahman, 4 out of 5. <a href="product.html?p=restore">Hairoin Restore</a></p></li>
-  <li class="l"><i data-a></i><h3>Month four</h3><blockquote>Crown area fill hogya he look for more density 4+ months</blockquote><p>Haroon, 5 out of 5. <a href="product.html?p=advanced">Hairoin Advanced</a></p></li>
-  <li class="r"><i data-a></i><h3>Month five</h3><blockquote>Crown area has improved but It took upto 5 months using once a night! Its a bit hard to use daily but now its in my routine</blockquote><p>Irshad Ahmad, 5 out of 5. <a href="product.html?p=restore">Hairoin Restore</a></p></li>
-  <li class="l"><i data-a></i><h3>Month six</h3><blockquote>Using this spray from around 6 and a half months and It improved my scalp and hair density overall</blockquote><p>Kashif Randhawa, 5 out of 5. <a href="product.html?p=restore">Hairoin Restore</a></p></li>
-  </ol>
+<section class="which" id="find"><i data-a class="w1"></i>
+  <h2>Which one is yours?</h2>
+  <div class="who">
+    <button type="button" class="men" data-find="men"><img src="img/men.webp" alt="" width="1440" height="1200"><strong>Men</strong><img class="set" src="img/men-p.webp" alt="Hairoin Restore and Hairoin Advanced" width="1440" height="1200"><span>Restore or Advanced</span><em>Find mine</em></button>
+    <button type="button" class="women" data-find="women"><img src="img/women.webp" alt="" width="1440" height="1200"><strong>Women</strong><img class="set" src="img/women-p.webp" alt="Hairoin Grace" width="1440" height="1200"><span>Grace, made without finasteride</span><em>Find mine</em></button>
+  </div>
 </section>
 
 <section class="pan"><span class="aim" id="sprays"></span>
   <div class="stage"><div class="track">
     <picture class="wall"><source media="(max-width:900px)" srcset="img/pano-m.webp" width="3720" height="1260"><img src="img/pano.webp" alt="" width="8200" height="1260" loading="lazy"></picture>
-    <h2>Start month one</h2>
+    <h2>Shop all <span>products</span></h2>
     <picture class="set"><source media="(max-width:900px)" srcset="img/pano-m-p.webp" width="3720" height="1260"><img src="img/pano-p.webp" alt="" width="8200" height="1260" loading="lazy"></picture>
     <ul>
       <li style="--i:0"><a class="hit" href="product.html?p=restore" aria-hidden="true" tabindex="-1"></a><h3><a href="product.html?p=restore">Restore</a></h3><p>For men who are new to minoxidil</p><p class="cost">Rs 2,249 <s>Rs 3,156</s></p><button type="button" class="btn" data-add="restore" aria-label="Add Restore to cart">Add to cart</button></li>
@@ -56,11 +52,45 @@
   </div>
 </section>
 
-<section class="feel"><i data-a class="f1"></i><h2>What it feels like</h2>
-  <figure><blockquote>Greasy nahin hae.</blockquote><figcaption>habib ullah</figcaption></figure>
-  <figure><blockquote>Koi smell ni koi color ni.</blockquote><figcaption>ahmad</figcaption></figure>
-  <figure><blockquote>Yours is too light weight and fragrance free.</blockquote><figcaption>hassan</figcaption></figure>
-  <i data-a class="f2"></i>
+<section class="mix"><i data-a class="m1"></i><i data-a class="m2"></i>
+  <h2>What is in the bottle</h2><p class="lead">Tap an ingredient to see what it does.</p>
+  <div class="names" id="names"></div><div class="fact" id="fact" aria-live="polite"></div>
+</section>
+
+<section class="two">
+  <picture><source media="(max-width:900px)" srcset="img/two-m.webp" width="1200" height="1760"><img src="img/two.webp" alt="" width="2880" height="1240" loading="lazy"></picture>
+  <h2>Take two. Delivery is free.</h2>
+  <picture class="set"><source media="(max-width:900px)" srcset="img/two-m-p.webp" width="1200" height="1760"><img src="img/two-p.webp" alt="Two Hairoin Restore sprays on a golden ledge" width="2880" height="1240" loading="lazy"></picture>
+  <p>Two Hairoin Restore for Rs 4,318. You save Rs 180 on the price and Rs 250 on delivery.</p>
+  <button type="button" class="btn" data-add="restore" data-n="2">Add two to cart</button>
+</section>
+
+<section class="use"><i data-a class="u1"></i>
+  <img src="img/use.webp" alt="Hairoin Advanced bottle on a stone ledge" width="1440" height="1300" loading="lazy">
+  <div><h2>One minute, twice a day</h2>
+  <ol><li><b>Spray your scalp</b>Aim at the thinning areas, not at your hair.</li><li><b>Massage for one minute</b>Do it gently, with your fingertips.</li><li><b>Wash your hands</b>Then carry on with your day. Repeat at night.</li></ol></div>
+</section>
+
+<section class="diary"><div class="drift" aria-hidden="true"><b></b></div>
+  <div class="open"><i data-a></i><h2>Hair takes time</h2><p>Use it every day for 12 to 24 weeks before you judge it. This is the guide Tirels gives for Hairoin Grace. Results vary from person to person.</p></div>
+  <ol>
+    <li class="l"><i data-a></i><h3>2 to 3 months</h3><p class="ink">Less excessive hair fall</p></li>
+    <li class="r"><i data-a></i><h3>3 to 6 months</h3><p class="ink">Early regrowth and stronger hair</p></li>
+    <li class="l"><i data-a></i><h3>After 6 months</h3><p class="ink">Better density, volume and overall hair quality</p></li>
+  </ol>
+</section>
+
+<section class="talk"><h2>65 reviews on tirels.com</h2><p class="lead">A few of them, word for word. Every product page has the rest.</p>
+  <ul tabindex="0" aria-label="Customer reviews">
+    <li><blockquote>Hair fall has reduced a lot and I can already see small baby hairs near my hairline.</blockquote><p><b>Ali Raza</b>4 out of 5, after 2 months<br><a href="product.html?p=restore#reviews">Hairoin Restore</a></p></li>
+    <li><blockquote>Its just my 7th week and hairfall phle se kfi bhtr ha</blockquote><p><b>Ayiza</b>5 out of 5, after 7 weeks<br><a href="product.html?p=grace#reviews">Hairoin Grace</a></p></li>
+    <li><blockquote>Crown area fill hogya he look for more density 4+ months</blockquote><p><b>Haroon</b>5 out of 5, after 4 months<br><a href="product.html?p=advanced#reviews">Hairoin Advanced</a></p></li>
+    <li><blockquote>No irritation at all like other so called famous brands. My husband is very much satisfied.</blockquote><p><b>sidra amin</b>5 out of 5, after 1 week<br><a href="product.html?p=restore#reviews">Hairoin Restore</a></p></li>
+    <li><blockquote>Crown area has improved but It took upto 5 months using once a night! Its a bit hard to use daily but now its in my routine</blockquote><p><b>Irshad Ahmad</b>5 out of 5, after 5 months<br><a href="product.html?p=restore#reviews">Hairoin Restore</a></p></li>
+    <li><blockquote>I am not sure if its due to this spray its my 3rd month</blockquote><p><b>Ahman</b>4 out of 5, after 3 months<br><a href="product.html?p=restore#reviews">Hairoin Restore</a></p></li>
+    <li><blockquote>Yours is too light weight and fragrance free.</blockquote><p><b>hassan</b>4 out of 5<br><a href="product.html?p=restore#reviews">Hairoin Restore</a></p></li>
+    <li><blockquote>Using this spray from around 6 and a half months and It improved my scalp and hair density overall</blockquote><p><b>Kashif Randhawa</b>5 out of 5, after 6 months<br><a href="product.html?p=restore#reviews">Hairoin Restore</a></p></li>
+  </ul>
 </section>
 
 <section class="how" id="delivery"><i data-a class="d0"></i><i data-a class="d1"></i>
@@ -75,13 +105,15 @@
 </section>
 </main>
 <footer class="foot"><img class="mark" src="img/mark.png" alt="Tirels" width="238" height="300"><i data-a class="tip"></i>
+  <div class="end"><h2>Start month one</h2><button type="button" class="btn" data-find>Find your spray</button></div>
   <div class="links"><p><a href="product.html?p=restore">Hairoin Restore</a><a href="product.html?p=advanced">Hairoin Advanced</a><a href="product.html?p=grace">Hairoin Grace</a><a href="product.html?p=silk">Silk Veil</a><a href="product.html?p=stamp">Derma Stamp</a></p>
   <p><a href="#" data-chat>WhatsApp</a><a href="tel:+923719359561">0371 9359561</a><a href="mailto:tirelsofficial@gmail.com">tirelsofficial@gmail.com</a></p></div>
   <p class="med">Hairoin sprays are prescription formulas. Speak to a doctor before you use them. Restore and Advanced are for men only. Do not use Grace during pregnancy, while breastfeeding or when trying to conceive.</p>
 </footer>
 <a class="wa" href="#" data-chat aria-label="Ask us on WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
-<script src="reviews.js"></script>
-<script src="shop.js"></script>
-<script src="strand.js"></script>
+<script src="reviews.js?v=7"></script>
+<script src="shop.js?v=7"></script>
+<script src="finder.js?v=7"></script>
+<script src="strand.js?v=7"></script>
 </body>
 </html>
